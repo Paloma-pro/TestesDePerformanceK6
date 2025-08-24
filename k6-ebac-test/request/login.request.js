@@ -1,3 +1,4 @@
+import { check } from "k6"
 import http from "k6/http"
 import Utils from "../utils/utils"
 
@@ -17,8 +18,8 @@ export default class Login {
             }
         })
         this.#token = response.json('accessToken')
-        check(request, {
-            "is status 201": (r) => r.status === 201
+        check(response, {
+            "Is status 201": (r) => r.status === 201
         });
     }
 
